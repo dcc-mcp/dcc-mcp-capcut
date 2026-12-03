@@ -18,16 +18,21 @@ MCP client -> dcc-mcp-capcut server -> bridge queue (/call)
                                     window.CapCut.dispatch(action, params)
 ```
 
-Without the panel nothing drains the queue, so the request is eventually
-abandoned. `CapCutBridge.submit()` waits on the result event with a `timeout`
+Without a polling panel, a request can remain queued. `CapCutBridge.submit()`
+waits on the result event with a `timeout`
 parameter whose default is 30 s (`src/dcc_mcp_capcut/bridge.py`); skill calls
 reach it through `call_bridge()`, whose `urlopen(..., timeout=35)` bounds the
 whole round trip. Neither value is an environment variable or config setting —
-both are hard-coded keyword defaults, so there is nothing to tune.
+both are hard-coded keyword defaults, so there is nothing to tune. The 30 s
+wait covers both queueing and host execution: a slow or stalled dispatch, or a
+failed result post, can also produce the timeout after a panel took the job.
 
-A poller that is alive but has no `window.CapCut` does **not** hit that timeout:
-it takes the job and fails it immediately. Do not treat "it failed fast" as
-evidence that a panel was connected.
+A timeout removes the waiting result entry, but does not cancel an undrained
+job or an action already executing. A panel may execute the job later, and a
+late reply is ignored. Inspect the host state before retrying a mutation.
+
+If a poller takes a job without `window.CapCut`, it attempts to return a host
+API error immediately. A failed or delayed reply can still time out.
 
 ## What the panel is
 
@@ -141,12 +146,11 @@ page that can reach the bridge turns this flag on — including the panel opened
 in a normal browser, which can never dispatch anything.
 
 - `panel_connected: true` — a page polled `/next` within the lease window
-  (`CapCutBridge.PANEL_LEASE_SECONDS`, 35 s). Host actions will be picked up
-  and *attempted*. They still fail immediately if that page has no
-  `window.CapCut`, so this flag does **not** mean "connected to CapCut".
+  (`CapCutBridge.PANEL_LEASE_SECONDS`, 35 s). It does not guarantee that a
+  particular job was picked up or that `window.CapCut` is available.
 - `panel_connected: false` — nothing has polled `/next` within the lease
-  window, so nothing is draining the queue. Host actions stay queued until the
-  request timeout expires.
+  window. A previously picked-up host action may still be running, and queued
+  work may still be picked up if a panel reconnects.
 
 The two states a poller can be in — inside CapCut with a working
 `window.CapCut`, or outside it without one — both report `panel_connected:
@@ -184,7 +188,7 @@ curl -i -H "Content-Type: application/json" \
 | Symptom | Meaning | Action |
 | --- | --- | --- |
 | `CapCut bridge returned HTTP <status>: ...` | The bridge returned an HTTP error without a usable JSON `error` message. | Inspect the status and available detail; use the direct request above if needed. |
-| `CapCut bridge did not respond; open the bundled panel` | No panel drained the queue within 30 s. | Confirm a panel is polling **inside** CapCut, then retry. |
+| `CapCut bridge did not respond; open the bundled panel` | No result arrived within 30 s: the job may still be queued, host dispatch may be slow or stalled, or the result post may have failed. | Confirm a panel is polling **inside** CapCut and inspect the host state before retrying; the timed-out job may still execute. |
 | `CapCut host API is unavailable; install the matching panel build` | A page is polling the bridge, but `window.CapCut` is not injected — typically the panel was opened in a normal browser rather than inside CapCut. | Load it through a CapCut-side host integration that provides `window.CapCut`. |
 | `/health` shows `panel_connected: true`, but every action fails | The poller is alive and takes each job, then fails before any CapCut edit. This is the normal-browser case, and `/health` is not able to rule it out. | Read the `/call` response body to confirm which of the two strings above came back; only a successful action proves the host is real. |
 | `panel_files` fails in doctor | The payload is incomplete in the installed package. | Reinstall; check `capcut_panel/` contains all three files. |

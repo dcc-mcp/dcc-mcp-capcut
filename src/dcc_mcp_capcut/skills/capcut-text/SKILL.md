@@ -63,7 +63,7 @@ the call reaches the host.
 
 | Symptom | Meaning | Action |
 | --- | --- | --- |
-| `CapCut bridge did not respond; open the bundled panel` | No panel drained the action within 30 s. | Load the panel, confirm `/health` shows `panel_connected: true`, retry. |
+| `CapCut bridge did not respond; open the bundled panel` | No result arrived within 30 s; the job may be queued, the host may be stalled, or the result post may have failed. Timed-out work may still execute. | Confirm the panel is polling inside CapCut and inspect host state before retrying. |
 | `forbidden` (HTTP 403) | Bridge token mismatch. | Align `DCC_MCP_CAPCUT_BRIDGE_TOKEN` on both sides and restart both. |
 | `CapCut action 'import_subtitles' did not return caption_ids` | The file reached the asset browser but produced no caption items. | Fix the host integration per `capcut_panel/HOST_API.md`. A browser import is not a completed import. |
 | `import_subtitles_batch stopped at item N (<path>): ...` | One file of a multi-file import failed part-way. | Read `Items already imported`; the host is **not** rolled back, so inspect the project before retrying. |

@@ -210,7 +210,7 @@ If the first three are unproven, run `capcut-setup` first.
 
 | Symptom | Meaning | Action |
 | --- | --- | --- |
-| `CapCut bridge did not respond; open the bundled panel` | No panel drained an action within 30 s. | Load the panel, confirm `/health` shows `panel_connected: true`, then resume the batch. |
+| `CapCut bridge did not respond; open the bundled panel` | No result arrived within 30 s; the job may be queued, the host may be stalled, or the result post may have failed. Timed-out work may still execute. | Confirm the panel and reconcile batch and host state before resuming. |
 | `uses undeclared variable 'lang'` | A variable set is missing a placeholder the template uses. | Fix that variable set; `render_batch_template` shows all of them at once. |
 | `has a malformed placeholder` | A malformed double-brace placeholder such as `{{ lang` or `{{}}`. | Fix the template. A mistyped placeholder never renders as literal text; single-brace text such as `{lang}` stays literal, so use `{{lang}}` to substitute. |
 | `fit='cover' requires safe_area` | A cropping reframe with no declared safe area. | Declare `safe_area`, or use `fit='contain'` and take bars. |

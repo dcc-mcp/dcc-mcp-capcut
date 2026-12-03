@@ -53,7 +53,7 @@ submitted path got an ID. So the submit response alone is not a path to ID map:
 
 | Symptom | Meaning | Action |
 | --- | --- | --- |
-| `CapCut bridge did not respond; open the bundled panel` | No panel drained the action within 30 s. | Load the panel, confirm `/health` shows `panel_connected: true`, retry. |
+| `CapCut bridge did not respond; open the bundled panel` | No result arrived within 30 s; the job may be queued, the host may be stalled, or the result post may have failed. Timed-out work may still execute. | Confirm the panel is polling inside CapCut and inspect host state before retrying. |
 | `forbidden` (HTTP 403) | Bridge token mismatch. | Align `DCC_MCP_CAPCUT_BRIDGE_TOKEN` on both sides and restart both. |
 | `CapCut action 'import_media' did not return media_id` | The host acknowledged without a stable ID. | Fix the host integration per `capcut_panel/HOST_API.md`. |
 | Fewer IDs than submitted paths | A multi-path import partially landed, or the host reported only one ID. | Run `list_media` and reconcile item by item; re-import only the paths that are genuinely missing. |

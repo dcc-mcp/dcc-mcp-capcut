@@ -72,7 +72,7 @@ error that triggers the fallback; everything else is a real failure.
 
 | Symptom | Meaning | Action |
 | --- | --- | --- |
-| `CapCut bridge did not respond; open the bundled panel` | No panel drained an action within 30 s. | Load the panel, confirm `/health` shows `panel_connected: true`, retry. |
+| `CapCut bridge did not respond; open the bundled panel` | No result arrived within 30 s; the job may be queued, the host may be stalled, or the result post may have failed. Timed-out work may still execute. | Confirm the panel is polling inside CapCut and inspect host state before retrying. |
 | `media_dir does not contain every referenced file: ...` | A plan path did not resolve — clip media or the subtitle file. | Fix the relative paths or point `media_dir` at the delivery root. Nothing was dispatched. |
 | `track '...': clips overlap at frame N` | Two clips in one track overlap. | Move the later clip to a separate picture track; overlays are legal across tracks, never within one. |
 | `clip '...' exceeds media duration` | `source_in + duration` runs past `media_duration`. | Correct the trim or supply the true `media_duration`. |

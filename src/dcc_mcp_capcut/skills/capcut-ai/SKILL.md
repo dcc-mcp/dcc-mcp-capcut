@@ -39,7 +39,7 @@ If any of these is unproven, run `capcut-setup` first.
 
 | Symptom | Meaning | Action |
 | --- | --- | --- |
-| `CapCut bridge did not respond; open the bundled panel` | No panel drained the action within 30 s. | Load the panel, confirm `/health` shows `panel_connected: true`, retry. |
+| `CapCut bridge did not respond; open the bundled panel` | No result arrived within 30 s; the job may be queued, the host may be stalled, or the result post may have failed. Timed-out work may still execute. | Confirm the panel is polling inside CapCut and inspect host state before retrying. |
 | `forbidden` (HTTP 403) | Bridge token mismatch. | Align `DCC_MCP_CAPCUT_BRIDGE_TOKEN` on both sides and restart both. |
 | `CapCut action '<action>' did not return job_id or clip_id` | The host acknowledged without the required identifiers. | Fix the host integration per `capcut_panel/HOST_API.md`. |
 | `CapCut action '<action>' lacks verified post-operation readback` | Acknowledgement-only result. | Same as above. |

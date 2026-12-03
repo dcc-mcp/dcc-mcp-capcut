@@ -72,7 +72,7 @@ result.
 | `multiple visible CapCut main windows were found` | The binding is ambiguous and is deliberately refused. | Close the extra CapCut windows. |
 | `dcc-cua window inventory is unavailable` | The inventory CLI is missing or hung. | Install `dcc-cua` on `PATH`, restart a hung process, re-run the doctor. |
 | `the bundled panel payload is incomplete` | The wheel was installed without its panel payload. | Reinstall the adapter wheel. |
-| `CapCut bridge did not respond; open the bundled panel` | The broker is up but no panel drained the action within 30 s. | Load the panel in the CapCut extension host, confirm `/health` shows `panel_connected: true`, retry. |
+| `CapCut bridge did not respond; open the bundled panel` | No result arrived within 30 s; the job may be queued, the host may be stalled, or the result post may have failed. Timed-out work may still execute. | Confirm the panel is polling inside CapCut and inspect host state before retrying. |
 | `127.0.0.1:<port> is already in use` | Another instance owns the loopback port. | Stop it, or set `DCC_MCP_CAPCUT_BRIDGE_PORT` to a free port and restart. |
 | `<edition> <version> on <platform> is not in the verified host matrix` | The installed build is not one the adapter was acceptance-tested against. | The adapter still binds and starts; run a smoke edit and record the version so it can be added to the matrix. |
 | `the installed <edition> version on <platform> could not be read` | The build is installed but its version is not discoverable on this platform. | Read the version from the CapCut about box and record it; the doctor cannot grade a build it cannot see. |

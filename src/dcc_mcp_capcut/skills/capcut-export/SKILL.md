@@ -106,7 +106,7 @@ evidence left. See the submit/completion contract in
 
 | Symptom | Meaning | Action |
 | --- | --- | --- |
-| `CapCut bridge did not respond; open the bundled panel` | No panel drained the action within 30 s. | Load the panel, confirm `/health` shows `panel_connected: true`, then re-check `get_export_status` before re-submitting. |
+| `CapCut bridge did not respond; open the bundled panel` | No result arrived within 30 s; the job may be queued, the host may be stalled, or the result post may have failed. Timed-out work may still execute. | Confirm the panel and inspect export status and output before re-submitting. |
 | `forbidden` (HTTP 403) | Bridge token mismatch. | Align `DCC_MCP_CAPCUT_BRIDGE_TOKEN` on both sides and restart both. |
 | `CapCut action 'export_video' did not return job_id or output_path` | The host acknowledged without the required identifiers. | Fix the host integration per `capcut_panel/HOST_API.md`. |
 | Job stuck at the same progress | Host-side render is stalled or waiting on a codec. | Poll once more, then `cancel_export` and re-submit with different codec or bitrate settings. |

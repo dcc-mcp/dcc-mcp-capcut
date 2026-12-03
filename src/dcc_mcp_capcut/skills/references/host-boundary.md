@@ -39,12 +39,15 @@ matrix.
 
 ## Consent and side effects
 
-- `install_capcut`, `auto_setup_capcut`, and `configure_environment` are
-  consent-gated. They require an operator-owned `ui_control__system_operation`
-  grant and its `grant_id`; the adapter never shells out to an installer, never
-  edits the registry, and never silently installs software.
-- The adapter never claims readiness before the CapCut process, bridge health,
-  panel load, and exact PID/HWND binding are all verified.
+- `install_capcut`, `auto_setup_capcut`, and `configure_environment` require a
+  `grant_id` and forward requests to the host. Current Core removed the former
+  `ui_control__system_operation` route; no supported installer integration is
+  supplied by this package. The adapter never shells out to an installer, edits
+  the registry, or silently installs software.
+- `verify_installation` checks installed-path detection, positive PID/HWND
+  values, bridge health and a recent poller. These do not prove window
+  ownership or that the poller is running inside CapCut; a successful host
+  action is needed to establish the latter.
 - Read-only tools (`detect_installation`, `verify_installation`,
   `inspect_project`, `list_media`, `list_timelines`, `get_export_status`,
   `describe_qt_host`, `inspect_qt_objects`, `export_otio`) install, write and

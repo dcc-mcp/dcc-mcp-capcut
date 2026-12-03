@@ -48,8 +48,9 @@ conclusion instead of an empty "not installed" that could be mistaken for a
 broken install. macOS window binding needs **Accessibility permission** for the
 controlling app (System Settings > Privacy & Security > Accessibility) — a
 user-side grant the adapter reports but never requests or bypasses. No provider
-installs anything: every plan still goes through the operator-owned
-`ui_control__system_operation` grant.
+installs anything. Plans are for operator review; the setup action still
+forwards requests to a host integration, which this package does not ship.
+Current Core no longer exposes `ui_control__system_operation` for installers.
 
 ## Capabilities
 
@@ -83,14 +84,13 @@ uv run python -c "from dcc_mcp_capcut import start_server; start_server()"
 ## Guided installation and environment setup
 
 The `capcut-setup` skill is built in. Call `detect_installation` and then
-`installation_plan` when CapCut is missing. `auto_setup_capcut` executes the
-full install-and-bind flow after receiving an operator-owned
-`ui_control__system_operation` grant: it installs `ByteDance.CapCut` when
-needed, configures the shared runtime/bridge, and verifies the exact CapCut
-process. **It does not inject the panel** — that step is operator-owned and
-consent-gated, and no automatic loader ships with this package (see
-`capcut_panel/LOADING.md`). The adapter never shells out, edits the registry,
-or silently installs software.
+`installation_plan` when CapCut is missing. `auto_setup_capcut` requires a
+`grant_id` and forwards an install-and-bind request to the host through the
+bridge; it does not itself install or bind CapCut. The required host integration
+and automatic panel loader are not shipped. Current Core removed its former
+`ui_control__system_operation` tool, so this request is not an established
+installation route. The adapter never shells out, edits the registry, or
+silently installs software. See `capcut_panel/LOADING.md`.
 
 Host-bound capabilities additionally need the bundled panel running **inside**
 the CapCut process, because the panel is what drains the bridge queue — see
@@ -162,11 +162,10 @@ normalises a plan or a vlog recipe into it, and three links consume it:
 | Portable export/import | `export_otio` / `import_otio` | no |
 | Assemble into CapCut | `apply_edit_plan` | yes |
 
-All three share one set of rules, so a plan that compiles is a plan every link
-accepts — previously the vlog recipe and the OTIO exporter disagreed about
-whether two clips on one track could overlap. The one exception is OTIO export,
-which additionally requires `media_duration` on every clip because it will not
-write an `available_range` it cannot prove.
+The links share canonical plan rules, including the prohibition on overlapping
+clips in one track. OTIO export additionally requires `media_duration` on every
+clip because it will not write an `available_range` it cannot prove. Assembly
+also requires the referenced media and subtitle files under `media_dir`.
 
 Assembly is one call instead of a hand-orchestrated sequence: `apply_edit_plan`
 takes a plan plus a media directory, validates it host-free, and lowers it to
@@ -294,14 +293,11 @@ against the tree before anything is built, and once against `dist/` before
 anything is uploaded. A file it cannot read a version from is a failure, not a
 skip.
 
-**A green release PR.** A PR opened with the default `GITHUB_TOKEN` creates its
-`pull_request` runs in an approval-required state, so they sit at
-`action_required` with zero jobs and never turn green on their own. `release-please.yml` therefore prefers `secrets.RELEASE_PLEASE_TOKEN` — a
-PAT makes the release PR an ordinary PR whose checks run on their own — and
-falls back to `GITHUB_TOKEN` until that secret exists. With the fallback in
-place, approve the release PR's runs by hand on the Actions page before
-merging; the version gate in `release.yml` runs regardless, because it is
-triggered by the push to `main`.
+**A green release PR.** `release-please.yml` requires the organization
+`PERSONAL_ACCESS_TOKEN` secret for release PR creation and updates; it fails
+when that credential is unavailable. A separate Release Please step uses
+`GITHUB_TOKEN` for release creation. The artifact version gates in
+`release.yml` run when that workflow creates a release.
 
 ## Runtime boundary
 

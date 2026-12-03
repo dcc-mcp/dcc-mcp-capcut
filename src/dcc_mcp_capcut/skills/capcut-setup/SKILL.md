@@ -10,7 +10,8 @@ metadata:
 
 Run this skill **first**, before any other `capcut-*` skill. Everything else in
 this catalog assumes an installed CapCut, a reachable bridge, and an exactly
-bound window; this skill is what establishes and proves that state.
+bound window. This skill provides setup evidence but does not prove host ownership
+or provide the missing panel integration.
 
 ## When to use
 
@@ -42,8 +43,10 @@ result.
   instead of failing when it is absent.
 - No grant is needed for `detect_installation`, `installation_plan`, or
   `verify_installation`. `install_capcut`, `auto_setup_capcut`, and
-  `configure_environment` are consent-gated and require an operator-owned
-  `ui_control__system_operation` grant and its `grant_id`.
+  `configure_environment` require `grant_id` before forwarding to the host.
+  Current Core has removed `ui_control__system_operation`, and this package
+  does not ship a supported installer or panel loader. The published
+  `configure_environment` schema does not declare the required `grant_id`.
 
 ## Tools
 
@@ -51,18 +54,18 @@ result.
 | --- | --- | --- |
 | `detect_installation` | none | Read-only discovery through the platform provider, for **both** shipped editions. Windows: `%LOCALAPPDATA%\<app>\Apps\<exe>` and `%PROGRAMFILES%\<app>\<exe>`, where `<app>`/`<exe>` is `CapCut`/`CapCut.exe` or `JianyingPro`/`JianyingPro.exe`. macOS: `CapCut.app` and `JianyingPro.app` under `/Applications` and `~/Applications`, with the `Info.plist` bundle version. Reports `provider` and `supported`; on Linux reports `unsupported` with a reason. |
 | `installation_plan` | none | A reviewable per-platform plan: the exact WinGet command on Windows, `brew install --cask capcut` or the official download page on macOS, and an explicit `unsupported` verdict on Linux. Never installs anything. |
-| `install_capcut` | installs software | Requires `grant_id`; runs through the host grant, never a local shell. |
-| `auto_setup_capcut` | installs + binds | One consent-gated flow: install when missing, configure the shared runtime, load the panel, verify. Idempotent. |
-| `configure_environment` | mutates bridge config | Requires `grant_id`; returns the effective bridge URL, port, and panel path. |
+| `install_capcut` | host-dependent | Requires `grant_id`; forwards an installation request to the host. |
+| `auto_setup_capcut` | host-dependent | Requires `grant_id`; forwards an install-and-bind request to the host. |
+| `configure_environment` | host-dependent | Script requires `grant_id`, which its schema does not declare; forwards a configuration request to the host. |
 | `verify_installation` | none | Read-only readiness evidence. |
 
 ## Failure recovery
 
 | Symptom | Meaning | Action |
 | --- | --- | --- |
-| `grant_id is required; obtain it from an operator-owned ui_control system grant` | A consent-gated tool was called without a grant. | Obtain the operator grant. Never substitute a local shell command or infer consent. |
-| `no CapCut executable found` (Windows) | CapCut Desktop is not installed at any known candidate path. | Run `installation_plan`, have an operator approve it, then `install_capcut` with the grant. |
-| `no CapCut or JianyingPro application bundle found` (macOS) | Neither `/Applications` nor `~/Applications` holds a CapCut or 剪映专业版 bundle. | Run `installation_plan` for the `brew install --cask capcut` route or the official download page, then approve it with an operator grant. |
+| `grant_id is required; obtain it from an operator-owned ui_control system grant` | The current script requires a grant before forwarding the request; its error names a retired Core route. | Do not infer consent or substitute a shell command. The host integration and its authorization contract need separate implementation. |
+| `no CapCut executable found` (Windows) | CapCut Desktop is not installed at any known candidate path. | Review `installation_plan` with the operator; a supported host installation integration is not supplied. |
+| `no CapCut or JianyingPro application bundle found` (macOS) | Neither `/Applications` nor `~/Applications` holds a CapCut or 剪映专业版 bundle. | Review `installation_plan` for the `brew install --cask capcut` route or the official download page; a supported host installation integration is not supplied. |
 | `CapCut Desktop is unsupported on Linux` | ByteDance publishes no official Linux client, so there is no host to bind. | Run the adapter on the Windows or macOS host that owns the window. Do not look for a Linux package; none exists. |
 | `dcc-cua is not installed or not on PATH; window binding is unverified` (macOS) | macOS support for the inventory CLI is not validated yet, so binding is unproven rather than broken. | Install `dcc-cua` if a macOS build is available and grant Accessibility; the adapter still runs host-free skills. |
 | `no visible CapCut main window was found` | Installed but not running, or minimized/off-screen. | Launch CapCut and complete first-run prompts manually; leave the main window visible and restored. |
@@ -85,8 +88,10 @@ hold. Do not treat a partial result as readiness:
 - `bridge_reachable` — `GET /health` answers `ok`.
 - `panel_connected` — the panel polled `/next` within the 35 s lease.
 
-The token is deliberately **not** one of the gates. `ready` answers whether the
-adapter can bind this host and reach the panel on the token actually in force,
+These checks do not establish that the PID owns the window or that the poller
+is inside CapCut; a successful host action is needed to establish the latter.
+The token is deliberately **not** one of the gates. `ready` reports the stated
+wiring checks against the token actually in force,
 and the documented default `dev-token` is a token that works, so it cannot turn
 a working setup into `ready: false`. A weak token is a security warning, not a
 wiring fault, and the two token facts are reported separately:
@@ -105,8 +110,7 @@ Then confirm with `inspect_project` from `capcut-project` before any mutation.
 ## Boundaries
 
 - This skill never shells out to an installer, never edits the registry, and
-  never installs software silently. Installation runs only through an
-  operator-owned grant.
+  never installs software silently. It does not supply a host installer.
 - `auto_setup_capcut` must not report readiness before the process, bridge
   health, panel load, and exact PID/HWND binding are all verified.
 - Installing this adapter grants no CapCut license. CapCut is a closed-source

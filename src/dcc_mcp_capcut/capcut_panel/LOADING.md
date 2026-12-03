@@ -87,11 +87,11 @@ Two consequences worth stating plainly:
 ## Status: no loader ships with this package
 
 **This repository does not currently ship a supported, automatic way to inject
-the panel into CapCut.** The `capcut-setup` skill documents `install_capcut`
-and `auto_setup_capcut` as installing CapCut and configuring the bridge, but
-the panel-injection step is explicitly left to the operator and is
-consent-gated: the adapter never edits the registry, never writes into the
-CapCut install tree, and never silently installs software.
+the panel into CapCut.** The `install_capcut` and `auto_setup_capcut` actions
+only forward requests to a host integration that is not supplied. The
+panel-injection step is left to the operator and is consent-gated: the adapter
+never edits the registry, never writes into the CapCut install tree, and never
+silently installs software.
 
 That is deliberate. Injecting code into a third-party application without an
 explicit, operator-owned grant would be exactly the behaviour this adapter is
@@ -168,12 +168,11 @@ flag alone does not prove the host API is reachable.
 
 ## Troubleshooting
 
-`call_bridge()` uses `urlopen`, which raises on a non-2xx status without
-reading the body, so a failed action always surfaces as `HTTP Error 503: Service
-Unavailable` no matter which of the two causes below produced it. `/health`
-cannot separate them either: in the host-API case it happily reports
-`panel_connected: true`. To see which message the bridge actually returned, call
-it directly and read the body:
+`call_bridge()` reads non-2xx response bodies and surfaces a JSON `error`
+message when present. If the body has no usable error, it reports the HTTP
+status and available detail instead. `/health` cannot distinguish a real host
+from another poller: in either case it may report `panel_connected: true`.
+For direct diagnostics, the response can also be inspected with:
 
 ```bash
 curl -i -H "Content-Type: application/json" \
@@ -184,9 +183,9 @@ curl -i -H "Content-Type: application/json" \
 
 | Symptom | Meaning | Action |
 | --- | --- | --- |
-| `HTTP Error 503: Service Unavailable` | The action did not complete. Either nothing polled the bridge within the request timeout, or the poller had no `window.CapCut`. | Read the `/call` response body (command above) to tell the two apart. |
-| `CapCut bridge did not respond; open the bundled panel` (response body) | No panel drained the queue within 30 s. Note the adapter surfaces only `HTTP Error 503`, not this string. | Confirm a panel is polling **inside** CapCut, then retry. |
-| `CapCut host API is unavailable; install the matching panel build` (response body) | A page is polling the bridge, but `window.CapCut` is not injected — typically the panel was opened in a normal browser rather than inside CapCut. The adapter surfaces only `HTTP Error 503`, not this string. | Load it through a CapCut-side host integration that provides `window.CapCut`. |
+| `CapCut bridge returned HTTP <status>: ...` | The bridge returned an HTTP error without a usable JSON `error` message. | Inspect the status and available detail; use the direct request above if needed. |
+| `CapCut bridge did not respond; open the bundled panel` | No panel drained the queue within 30 s. | Confirm a panel is polling **inside** CapCut, then retry. |
+| `CapCut host API is unavailable; install the matching panel build` | A page is polling the bridge, but `window.CapCut` is not injected — typically the panel was opened in a normal browser rather than inside CapCut. | Load it through a CapCut-side host integration that provides `window.CapCut`. |
 | `/health` shows `panel_connected: true`, but every action fails | The poller is alive and takes each job, then fails before any CapCut edit. This is the normal-browser case, and `/health` is not able to rule it out. | Read the `/call` response body to confirm which of the two strings above came back; only a successful action proves the host is real. |
 | `panel_files` fails in doctor | The payload is incomplete in the installed package. | Reinstall; check `capcut_panel/` contains all three files. |
 | `/health` returns 403 | Token mismatch between the panel and the bridge. | Align `DCC_MCP_CAPCUT_BRIDGE_TOKEN` on both sides. |

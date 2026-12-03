@@ -10,12 +10,11 @@ It is the contract behind three links that share it:
 | Import | `import_otio` (`capcut-interchange`) | no | Reads OTIO back into a canonical plan. |
 | Assemble | `apply_edit_plan` (`capcut-assemble`) | yes | Plays the plan into a CapCut project. |
 
-All four validate against the same rules in
-`src/dcc_mcp_capcut/editplan.py`, so **a plan that compiles is a plan every link
-accepts** — with one stated exception: OTIO export additionally requires
-`media_duration` on every clip (rule 6), because the exporter refuses to write
-an `available_range` it cannot prove. Compile, import and assembly do not
-require it. That shared-rules property is what this contract exists for: before
+All four use the canonical rules in `src/dcc_mcp_capcut/editplan.py`. OTIO
+export additionally requires `media_duration` on every clip (rule 6), because
+the exporter refuses to write an `available_range` it cannot prove. Compile,
+import and assembly do not require it. That shared-rules property is what this
+contract exists for: before
 it, the vlog recipe and the OTIO EDL applied different rules to the same media,
 and the shipped demo recipe had a 0.3 s overlap that one link accepted and the
 other rejected.

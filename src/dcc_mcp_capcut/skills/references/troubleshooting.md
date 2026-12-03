@@ -45,7 +45,7 @@ run in this order: `python`, `dcc_mcp_core`, `runtime_handshake`,
 | `DCC_MCP_RUNTIME_MISSING` | The verified `dcc-mcp-runtime` bundle is not installed. | Install it, or start the adapter with the plain `dcc-mcp-capcut` entry point, which does not need it. |
 | `DCC_MCP_RUNTIME_HANDSHAKE_INVALID` / `DCC_MCP_RUNTIME_ADAPTER_VERSION_MISMATCH` | The runtime manifest is stale or lacks handshake metadata. | Reinstall the runtime bundle and the matching adapter wheel. |
 | `Install dcc-mcp-capcut[interchange] for OTIO support` / doctor `opentimelineio` `warn` | The optional OTIO extra is missing. | `pip install 'dcc-mcp-capcut[interchange]'`. Only `capcut-interchange` is affected. |
-| `grant_id is required; obtain it from an operator-owned ui_control system grant` | A consent-gated action was called without a grant. | Obtain the operator-owned grant; the adapter will not install or configure anything without it. |
+| `grant_id is required; obtain it from an operator-owned ui_control system grant` | The script requires a grant before forwarding; its error names a retired Core route. | Do not infer consent or substitute a shell command. A supported host integration and authorization contract are not supplied. |
 | `ffmpeg and ffprobe are required to render the offline demo` | External binaries missing from `PATH`. | Install FFmpeg, or skip the offline demo and use the CapCut-backed export path. |
 
 ## Escalation

@@ -35,9 +35,10 @@ retiming.
 - **Vlog recipe** (`capcut-vlog-recipe/v1`) — a document with `media`;
   seconds-based; compiled to frames at `fps`.
 
-The verdict it returns is the verdict every link applies. A plan that
-`compile_edit_plan` rejects is also rejected by `export_otio` and by
-`apply_edit_plan`, because all three validate against the same rules.
+A plan that `compile_edit_plan` rejects is also rejected by `export_otio` and
+`apply_edit_plan`, because all three validate against the same plan rules.
+OTIO export additionally requires `media_duration` on every clip; assembly
+requires the referenced files under `media_dir`.
 
 Advisory fields — audio `volume`/`fade_in`/`fade_out`, caption `style`,
 `subtitle`, `output` — are consumed by the CapCut assembly direction and are
@@ -55,8 +56,8 @@ encoding a guess; keep the plan document as the authoritative copy.
   percent escapes.
 - Effects already baked into the referenced media, and an SRT alongside if the
   consumer needs editable subtitles.
-- No bridge, panel, or CapCut window is required: this is the one skill in the
-  catalog that runs host-free.
+- No bridge, panel, or CapCut window is required. ASR and selected batch
+  operations can also run host-free, with their own prerequisites.
 
 ## Tools
 

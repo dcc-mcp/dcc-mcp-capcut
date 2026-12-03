@@ -6,8 +6,9 @@ the `interchange` extra, and never invokes a CapCut host API.
 
 This EDL shape is the **portable interchange** format. The authoritative plan
 document is [`dcc-mcp-capcut/edit-plan/v1`](edit-plan.md); `export_otio`,
-`import_otio` and `apply_edit_plan` are all its consumers and share its rules,
-so a plan that compiles is a plan this exporter accepts. See
+`import_otio` and `apply_edit_plan` are all its consumers and share its plan
+rules. OTIO export additionally requires `media_duration` on every clip to
+prove the available source range. See
 [ADR 0002](adr/0002-canonical-edit-plan-and-assembly.md) for why the two
 formats were unified. The typed tool returns `otio_json`, `duration_frames`, `fps`,
 `clip_count`, `media_paths`, and explicit `limitations`; saving and packaging

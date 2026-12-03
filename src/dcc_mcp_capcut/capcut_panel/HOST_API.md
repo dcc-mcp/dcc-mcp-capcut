@@ -16,15 +16,18 @@ supported CapCut Desktop SDK/UI integration for that release. Unsupported
 actions must reject with a structured error. The MCP bridge will surface that
 error to the caller; it never treats an acknowledgement as a completed edit.
 
-For `install_capcut`, the host integration must invoke the core
-`ui_control__system_operation` capability using the supplied operator-owned
-`grant_id` and the exact WinGet command from `installation_plan`. It must not
-run an arbitrary shell command or infer consent. `configure_environment` must
-similarly use the approved system-operation grant (or a CapCut-managed settings
-API) and return a readback of the effective bridge URL, port, and panel path.
+The setup scripts require a `grant_id` and forward `install_capcut`,
+`configure_environment`, and `auto_setup_capcut` requests to the host. The
+previously documented Core `ui_control__system_operation` route does not accept
+installer commands and has since been removed from current Core (see
+[Core ADR 020](https://github.com/dcc-mcp/dcc-mcp-core/blob/23fd89481706a8cfad3488adf3c13516a1453252/docs/adr/020-external-cua-runtime.md)).
+No supported installation or configuration integration is supplied here. A
+future integration needs its own authorized execution contract and must not
+infer consent or run arbitrary shell commands. `configure_environment` should
+return a readback of the effective bridge URL, port, and panel path.
 
-For `auto_setup_capcut`, the host integration must execute the same sequence as
-the individual setup actions: inspect the supplied detection evidence, request
+For a future `auto_setup_capcut` implementation, the host integration must
+execute the same sequence as the individual setup actions: inspect the supplied detection evidence, request
 the exact WinGet install only when `install_required` is true, configure the
 shared `dcc-mcp-runtime` bridge/panel, then return phase-by-phase readback. The
 action is idempotent and must remain consent-gated by the supplied `grant_id`;

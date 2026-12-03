@@ -69,7 +69,7 @@ edition, version)` grades a discovered build and returns `status`, `listed`,
 
 | `status` | Meaning | Doctor severity |
 | --- | --- | --- |
-| `verified` | listed and acceptance-tested end to end | `ok` |
+| `verified` | listed and acceptance-tested within the recorded scope | `ok` |
 | `known` | listed as shipped, not acceptance-tested here | `ok` (with a hint) |
 | `unknown` | discovered, but absent from the matrix | `warn` + hint |
 | `undetermined` | discovered, but the version could not be read | `warn` + hint |
@@ -81,7 +81,8 @@ the build, the verified builds, and how to get the version added to the matrix.
 Only two states skip — a platform with no host, and a platform where nothing is
 installed yet, because there is then no build to grade.
 
-Currently verified: Windows CapCut `9.4.0.4015` (Qt `6.2.2`). Windows CapCut
+Currently verified for Qt metadata only: Windows CapCut `9.4.0.4015` (Qt
+`6.2.2`); editing, TTS and export were not validated. Windows CapCut
 `9.5.0.4050` is **listed but not verified**: it was driven live through
 `dcc-cua`, which is a weaker claim than the native Qt probe acceptance. No macOS
 or 剪映专业版 build has been acceptance-tested yet, so those rows are empty
@@ -95,10 +96,11 @@ matrix does not list unless the caller passes `allow_unverified=True`. See
 
 ## Consent is unchanged
 
-No provider installs anything. Every plan — WinGet, Homebrew cask, or official
-download page — is evidence an operator approves through the same
-`ui_control__system_operation` grant, and `verify_installation` is still the
-only thing allowed to claim readiness.
+No provider installs anything. WinGet, Homebrew cask, and download-page plans
+are for operator review. The setup scripts forward grant-tagged requests to a
+host integration, but current Core removed `ui_control__system_operation` and
+this package supplies no supported installer integration. `verify_installation`
+reports limited wiring evidence, not proof that the host API is reachable.
 
 ## Testing a provider without the platform
 

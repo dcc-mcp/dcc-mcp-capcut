@@ -24,7 +24,7 @@ just another file the plan or `capcut-text` can consume.
 - `DCC_MCP_CAPCUT_ASR_EXECUTOR` set to an executable file you control. On macOS
   and Linux it must also carry the executable bit.
 - That script must honour the contract in
-  [docs/asr-executor.md](../../../docs/asr-executor.md):
+  [docs/asr-executor.md](https://github.com/dcc-mcp/dcc-mcp-capcut/blob/main/docs/asr-executor.md):
 
   ```text
   <executor> <media> [--language <code>] --format <srt|json>

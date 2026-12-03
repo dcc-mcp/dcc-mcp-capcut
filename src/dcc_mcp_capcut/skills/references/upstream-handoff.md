@@ -16,8 +16,9 @@ point:
 
 The plan document is **not** defined here. It is `dcc-mcp-capcut/edit-plan/v1`
 and `docs/edit-plan.md` owns it. Do not invent a parallel plan shape for
-upstream handoff: the canonical contract exists so that one document gets the
-same verdict from compile, OTIO export, OTIO import, and assembly.
+upstream handoff: compile, OTIO export, OTIO import, and assembly share the
+canonical plan rules. OTIO export also requires `media_duration` on every clip;
+assembly requires referenced media and subtitles to exist under `media_dir`.
 
 ## Asset manifest
 

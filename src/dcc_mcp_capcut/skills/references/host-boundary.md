@@ -42,8 +42,9 @@ matrix.
 - `install_capcut`, `auto_setup_capcut`, and `configure_environment` require a
   `grant_id` and forward requests to the host. Current Core removed the former
   `ui_control__system_operation` route; no supported installer integration is
-  supplied by this package. The adapter never shells out to an installer, edits
-  the registry, or silently installs software.
+  supplied by this package. A future host integration must be consent-gated;
+  a non-empty `grant_id` alone does not verify consent. The adapter never shells
+  out to an installer, edits the registry, or silently installs software.
 - `verify_installation` checks installed-path detection, positive PID/HWND
   values, bridge health and a recent poller. These do not prove window
   ownership or that the poller is running inside CapCut; a successful host

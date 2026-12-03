@@ -120,8 +120,9 @@ additionally specific to the upstream direction:
   CapCut licence, SDK, or source access.
 - **Consent gating is not waived.** A handoff document is not consent. The
   adapter will not install software, configure the bridge, or bind a window
-  because a delivery asked it to; those stay consent-gated operator decisions,
-  and `capcut-setup` is where they happen.
+  because a delivery asked it to; those stay consent-gated operator decisions.
+  `capcut-setup` forwards requests but does not supply a host integration; a
+  non-empty `grant_id` alone does not verify consent.
 - **No guessing.** A missing file, an unresolvable path, or an unknown licence
   is a reported failure. The adapter substitutes nothing and infers nothing.
 

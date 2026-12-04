@@ -261,7 +261,7 @@ jobs:
           echo "f191407dcaa4e4991801bf1314dfea8063343d74d368015fa69a7bd7c0e45959  $RUNNER_TEMP/dcc-mcp-cli.zip" | sha256sum --check --strict
           unzip -q "$RUNNER_TEMP/dcc-mcp-cli.zip" -d "$RUNNER_TEMP/dcc-mcp-cli"
           for skill in src/dcc_mcp_capcut/skills/capcut-*; do
-            "$RUNNER_TEMP/dcc-mcp-cli/dcc-mcp-cli" lint "$skill" --warnings-as-errors --output json
+            "$RUNNER_TEMP/dcc-mcp-cli/dccmcp" lint "$skill" --warnings-as-errors --output json
           done
 
   demo-contract:

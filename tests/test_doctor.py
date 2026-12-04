@@ -59,13 +59,13 @@ def _clean_probe_env(monkeypatch):
 @pytest.mark.parametrize(
     "installed, minimum, expected",
     [
-        ("0.19.13", "0.19.13", True),
-        ("0.20.25", "0.19.13", True),
-        ("0.19.12", "0.19.13", False),
-        ("0.20", "0.19.13", True),
-        ("0.20.25rc1", "0.20.25", True),
-        ("1.0.0", "0.19.13", True),
-        ("0.9.0", "0.19.13", False),
+        ("0.22.2", "0.22.2", True),
+        ("0.23.0", "0.22.2", True),
+        ("0.22.1", "0.22.2", False),
+        ("0.23", "0.22.2", True),
+        ("0.22.3rc1", "0.22.2", True),
+        ("1.0.0", "0.22.2", True),
+        ("0.19.90", "0.22.2", False),
     ],
 )
 def test_version_floor_comparison(installed, minimum, expected):
@@ -114,7 +114,7 @@ def test_core_check_fails_when_not_importable(monkeypatch):
 
 
 def test_core_check_fails_below_the_verified_floor(monkeypatch):
-    monkeypatch.setattr(doctor, "_distribution_version", lambda _name: "0.19.0")
+    monkeypatch.setattr(doctor, "_distribution_version", lambda _name: "0.19.90")
     check = doctor.check_core()
     assert check.status == doctor.FAIL
     assert doctor.MIN_CORE_VERSION in check.summary

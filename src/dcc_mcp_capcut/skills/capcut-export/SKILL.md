@@ -2,7 +2,7 @@
 name: capcut-export
 description: Export, monitor, cancel, and validate CapCut renders.
 license: MIT
-compatibility: "CapCut Desktop; dcc-mcp-core 0.20.21+"
+compatibility: "CapCut Desktop; dcc-mcp-core 0.22.2+"
 allowed-tools: Python
 metadata:
   dcc-mcp: {dcc: capcut, version: "0.5.1", layer: domain, stage: delivery, tags: "capcut, export, render", tools: tools.yaml}  # x-release-please-version

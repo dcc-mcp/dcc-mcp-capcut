@@ -2,7 +2,7 @@
 name: capcut-assemble
 description: Assemble a canonical edit plan plus a media directory into a CapCut project in one call, instead of orchestrating single-shot tools.
 license: MIT
-compatibility: "CapCut Desktop; dcc-mcp-core 0.20.21+"
+compatibility: "CapCut Desktop; dcc-mcp-core 0.22.2+"
 allowed-tools: Python
 metadata:
   dcc-mcp: {dcc: capcut, version: "0.5.1", layer: domain, stage: scene, tags: "capcut, assembly, edit-plan, import", tools: tools.yaml}  # x-release-please-version

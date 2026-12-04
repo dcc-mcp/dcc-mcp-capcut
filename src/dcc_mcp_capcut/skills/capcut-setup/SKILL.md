@@ -2,7 +2,7 @@
 name: capcut-setup
 description: Detect CapCut, execute a consent-gated install-and-bind flow, configure the bridge, and verify readiness.
 license: MIT
-compatibility: "Windows CapCut/JianyingPro Desktop, macOS CapCut/JianyingPro (剪映专业版) bundles; Linux unsupported; dcc-mcp-core 0.20.21+"
+compatibility: "Windows CapCut/JianyingPro Desktop, macOS CapCut/JianyingPro (剪映专业版) bundles; Linux unsupported; dcc-mcp-core 0.22.2+"
 allowed-tools: Python
 metadata:
   dcc-mcp: {dcc: capcut, version: "0.5.1", layer: infrastructure, stage: setup, tags: "capcut, install, setup, readiness", tools: tools.yaml}  # x-release-please-version

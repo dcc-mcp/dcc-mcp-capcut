@@ -5,6 +5,51 @@ so this adapter uses a localhost, token-authenticated bridge and a bundled
 CapCut-side panel. MCP calls remain typed and auditable; the panel is the only
 component allowed to invoke CapCut host APIs.
 
+## Install and discover with the DCC-MCP CLI
+
+The official `dccmcp` CLI is the standard installation, discovery, and
+enablement path for DCC-MCP adapters and skills. Install it from its dedicated
+repository; `dcc-mcp-cli` remains a compatibility executable for existing
+automation, not a second installation source. Review the installer before
+running it:
+
+```bash
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+dccmcp --version
+```
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+dccmcp --version
+```
+
+Windows users can also run `winget install --id DccMcp.DccMcpCli --exact`;
+macOS users can run `brew tap dcc-mcp/tap && brew install dccmcp`. Read the CLI
+help before using a command in a new version; a current discovery flow is:
+
+```powershell
+dccmcp --help
+dccmcp doctor
+dccmcp list
+dccmcp search --query "CapCut timeline editing" --dcc-type capcut
+dccmcp load-skill capcut-setup --dcc-type capcut
+dccmcp describe %RETURNED_TOOL_SLUG%
+dccmcp call %RETURNED_TOOL_SLUG% --json '{}'
+```
+
+The CLI installs and discovers the adapter and skills. CapCut Desktop itself is
+a separate host: `capcut-setup` still reports an operator-reviewed installation
+plan and binds the consented window, as described below. Direct package
+installation is a Python-environment supplement, not the primary route:
+
+```powershell
+python -m pip install dcc-mcp-capcut
+```
+
 <!-- dcc-mcp-coverage-pointer:start -->
 <!-- Generated from dcc-mcp-catalog.yml by scripts/generate_adapter_pointer.py in dcc-mcp/dcc-mcp-core. Do not edit by hand. -->
 ## Part of the DCC-MCP host matrix

@@ -155,23 +155,19 @@ jobs:
     name: dcc-mcp-core ${{ matrix.core }} (${{ matrix.label }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    # Both supported floors are green, so they gate the merge: a regression on
-    # either one must fail the build. The 0.19.13 entry stays report-only on
-    # purpose -- that version does not exist on PyPI, so the lane documents the
-    # phantom floor it replaced rather than testing a supported combination.
+    # The declared floor is green and gates the merge; the 0.19.13 entry stays
+    # report-only because that version does not exist on PyPI and documents the
+    # retired boundary this adapter replaced.
     continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - core: "0.20.21"
-            label: CI-verified
-            experimental: false
-          - core: "0.19.90"
-            label: declared floor (lowest usable)
+          - core: "0.22.2"
+            label: CI-verified floor
             experimental: false
           - core: "0.19.13"
-            label: phantom floor, absent from PyPI
+            label: retired floor, absent from PyPI
             experimental: true
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -261,8 +257,8 @@ jobs:
         run: |
           curl --fail --location --proto '=https' --tlsv1.2 \
             --output "$RUNNER_TEMP/dcc-mcp-cli.zip" \
-            https://github.com/dcc-mcp/dcc-mcp-core/releases/download/v0.20.21/dcc-mcp-cli-0.20.21-linux-x86_64.zip
-          echo "ada852953c71df7682dc9a3d5ddabf351d421d58d00ed1ee40acb63b49949afe  $RUNNER_TEMP/dcc-mcp-cli.zip" | sha256sum --check --strict
+            https://github.com/dcc-mcp/dcc-mcp-cli/releases/download/v0.23.3/dccmcp-0.23.3-linux-x86_64.zip
+          echo "f191407dcaa4e4991801bf1314dfea8063343d74d368015fa69a7bd7c0e45959  $RUNNER_TEMP/dcc-mcp-cli.zip" | sha256sum --check --strict
           unzip -q "$RUNNER_TEMP/dcc-mcp-cli.zip" -d "$RUNNER_TEMP/dcc-mcp-cli"
           for skill in src/dcc_mcp_capcut/skills/capcut-*; do
             "$RUNNER_TEMP/dcc-mcp-cli/dcc-mcp-cli" lint "$skill" --warnings-as-errors --output json

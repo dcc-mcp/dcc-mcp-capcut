@@ -2,7 +2,7 @@
 name: capcut-asr
 description: Transcribe audio or video through an external ASR executor you supply, and hand the result to the subtitle chain.
 license: MIT
-compatibility: "CapCut Desktop; any platform; dcc-mcp-core 0.20.21+"
+compatibility: "CapCut Desktop; any platform; dcc-mcp-core 0.22.2+"
 allowed-tools: Python
 metadata:
   dcc-mcp: {dcc: capcut, version: "0.5.1", layer: domain, stage: scene, tags: "capcut, asr, transcription, subtitles", tools: tools.yaml}  # x-release-please-version

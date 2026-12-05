@@ -63,7 +63,7 @@ EXIT_OK = 0
 EXIT_FAILED = 1
 
 MIN_PYTHON = (3, 9)
-MIN_CORE_VERSION = "0.19.90"
+MIN_CORE_VERSION = "0.22.2"
 DEFAULT_BRIDGE_PORT = 47410
 PANEL_DIR = Path(__file__).resolve().parent / "capcut_panel"
 PANEL_FILES = ("HOST_API.md", "index.html", "panel.js")

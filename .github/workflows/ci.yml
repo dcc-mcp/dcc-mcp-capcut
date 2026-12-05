@@ -155,8 +155,8 @@ jobs:
     name: dcc-mcp-core ${{ matrix.core }} (${{ matrix.label }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    # Both supported floors are green, so they gate the merge: a regression on
-    # either one must fail the build. The 0.19.13 entry stays report-only on
+    # The supported floor is green, so it gates the merge: a regression on it
+    # must fail the build. The 0.19.13 entry stays report-only on
     # purpose -- that version does not exist on PyPI, so the lane documents the
     # phantom floor it replaced rather than testing a supported combination.
     continue-on-error: ${{ matrix.experimental }}
@@ -164,11 +164,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - core: "0.20.21"
-            label: CI-verified
-            experimental: false
-          - core: "0.19.90"
-            label: declared floor (lowest usable)
+          - core: "0.22.2"
+            label: declared floor (shared registry)
             experimental: false
           - core: "0.19.13"
             label: phantom floor, absent from PyPI
@@ -242,7 +239,7 @@ jobs:
             echo "- Install step: \`$install\`"
             echo "- Test suite: \`$suite\`"
             echo "- Gate: $([[ "${{ matrix.experimental }}" == "true" ]] && echo 'reported only (continue-on-error)' || echo 'blocking')"
-            echo "- Declared floor in \`pyproject.toml\`: \`dcc-mcp-core>=0.19.90,<1.0.0>\`"
+            echo "- Declared floor in \`pyproject.toml\`: \`dcc-mcp-core>=0.22.2,<1.0.0>\`"
             echo ""
             echo "A \`NOT USABLE\` verdict on a floor entry is the evidence to raise"
             echo "the declared floor; it must not be silenced by relaxing this job. A"

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/dcc-mcp/dcc-mcp-capcut/compare/v0.5.1...v0.5.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* require dcc-mcp-core 0.22.2 for the shared registry ([#54](https://github.com/dcc-mcp/dcc-mcp-capcut/issues/54)) ([b7cd729](https://github.com/dcc-mcp/dcc-mcp-capcut/commit/b7cd7294248f56594d4e1a5e9401461f8d26d8c7))
+
 ## [0.5.1](https://github.com/dcc-mcp/dcc-mcp-capcut/compare/v0.5.0...v0.5.1) (2026-10-17)
 
 

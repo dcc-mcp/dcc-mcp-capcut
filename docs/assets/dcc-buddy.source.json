@@ -1,0 +1,33 @@
+{
+  "product": "DCC Buddy",
+  "host": "capcut",
+  "source": "dcc-mcp/artwork",
+  "revision": "93d5f7b55ddb6877c1e3857d3e64252e6b17d667",
+  "version": "0.2.0-rc.1",
+  "manifest": "studio/adapters/manifest.json",
+  "manifestSha256": "29e3a18cd433cdf2c53e8a2fc39cbd134d61b2cbda1989c59490e35a804f4e74",
+  "assets": [
+    {
+      "path": "docs/assets/dcc-buddy-capcut.svg",
+      "source": "studio/adapters/capcut/lockup-light.svg",
+      "sha256": "7dc11db9fb384dade8d18d749055cbac00e22b718c65ce07468d1d1d9619e966"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-capcut-dark.svg",
+      "source": "studio/adapters/capcut/lockup-dark.svg",
+      "sha256": "0180a44e5ed07124177c50b7b7a6a1d7adbac74c41052d53374b0cf8ff5c5149"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-capcut-icon.svg",
+      "source": "studio/adapters/capcut/icon-light.svg",
+      "sha256": "fd9e0d62f5d743df403f19a12d1f40fb1039004f5ddf8cf51a495e5eeaf7110a",
+      "inlineIn": "src/dcc_mcp_capcut/capcut_panel/index.html"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-capcut-icon-dark.svg",
+      "source": "studio/adapters/capcut/icon-dark.svg",
+      "sha256": "3162e897a143b4dd0240041e2170bad971ed881a99892a7c46b16511002dbcff",
+      "inlineIn": "src/dcc_mcp_capcut/capcut_panel/index.html"
+    }
+  ]
+}

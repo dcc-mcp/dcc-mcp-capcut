@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0](https://github.com/dcc-mcp/dcc-mcp-capcut/compare/v0.5.2...v0.6.0) (2026-12-12)
+
+
+### Features
+
+* refresh DCC Buddy branding for CapCut ([b0a0f58](https://github.com/dcc-mcp/dcc-mcp-capcut/commit/b0a0f58ac0f1917af16486bdc70eed53a12d64e7))
+* refresh DCC Buddy branding for CapCut ([d8c29ac](https://github.com/dcc-mcp/dcc-mcp-capcut/commit/d8c29aced4f06999fa7f3493a036255ec28985e2))
+
 ## [0.5.2](https://github.com/dcc-mcp/dcc-mcp-capcut/compare/v0.5.1...v0.5.2) (2026-12-05)
 
 

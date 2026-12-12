@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "dcc-mcp-capcut"
 version = "0.5.2"  # x-release-please-version
-description = "Typed MCP adapter and bridge for CapCut Desktop editing workflows"
+description = "DCC Buddy for CapCut — Edit projects through MCP and the CapCut panel bridge"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

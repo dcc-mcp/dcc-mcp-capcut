@@ -1,5 +1,39 @@
 <!doctype html>
-<meta charset="utf-8">
-<title>DCC-MCP CapCut Bridge</title>
-<body><h1>DCC-MCP CapCut Bridge</h1><p id="status">Connecting…</p>
-<script src="panel.js"></script></body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DCC Buddy for CapCut</title>
+  <style>
+    :root { color-scheme: dark light; --canvas: #181A1C; --ink: #F1F7FC; --accent: #46DADB; }
+    body { margin: 16px; background: var(--canvas); color: var(--ink); font: 14px/1.5 system-ui, sans-serif; }
+    header { display: flex; align-items: center; gap: 12px; }
+    h1 { font-size: 16px; margin: 0; }
+    #status { color: var(--accent); margin: 8px 0 0 44px; overflow-wrap: anywhere; }
+    .icon, svg { display: block; flex: none; }
+    .light { display: none; }
+    @media (prefers-color-scheme: light) {
+      :root { --canvas: #E5ECEC; --ink: #102544; --accent: #0C7378; }
+      .dark { display: none; }
+      .light { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="icon dark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" stroke-linejoin="round" stroke-linecap="round">
+<title>DCC Buddy for CapCut — Time the captions</title>
+<rect x="0" y="0" width="32" height="32" rx="7" fill="#102544" stroke="none" stroke-width="0"/><path d="M8 17V5H24V17M8 27H24" fill="none" stroke="#F1F7FC" stroke-width="2.6"/><path d="M4 22H14M19 22H28M13 13H19" fill="none" stroke="#2DBFBF" stroke-width="3"/>
+</svg>
+</span>
+    <span class="icon light" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" stroke-linejoin="round" stroke-linecap="round">
+<title>DCC Buddy for CapCut — Time the captions</title>
+<rect x="0" y="0" width="32" height="32" rx="7" fill="#FFFFFF" stroke="none" stroke-width="0"/><path d="M8 17V5H24V17M8 27H24" fill="none" stroke="#102544" stroke-width="2.6"/><path d="M4 22H14M19 22H28M13 13H19" fill="none" stroke="#1B7373" stroke-width="3"/>
+</svg>
+</span>
+    <h1>DCC Buddy for CapCut</h1>
+  </header>
+  <p id="status" role="status">Connecting…</p>
+  <script src="panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "YSL CapCut Web Bridge",
+  "version": "0.3.0",
+  "description": "Local browser bridge for inspecting CapCut Web and running approved multi-step editing UI workflows.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.capcut.com/*",
+    "https://capcut.com/*"
+  ],
+  "action": {
+    "default_title": "YSL CapCut Bridge",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.capcut.com/*",
+        "https://capcut.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

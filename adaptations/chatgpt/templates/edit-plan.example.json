@@ -1,0 +1,76 @@
+{
+  "schema": "dcc-mcp-capcut/edit-plan/v1",
+  "name": "YSL Short-Form Edit",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration_frames": 300,
+  "tracks": [
+    {
+      "name": "Picture",
+      "kind": "Video",
+      "clips": [
+        {
+          "name": "Opening",
+          "media": "media/opening.mp4",
+          "start": 0,
+          "source_in": 0,
+          "duration": 90,
+          "media_duration": 150
+        },
+        {
+          "name": "Main Shot",
+          "media": "media/main-shot.mp4",
+          "start": 90,
+          "source_in": 30,
+          "duration": 150,
+          "media_duration": 240
+        },
+        {
+          "name": "Closing",
+          "media": "media/closing.mp4",
+          "start": 240,
+          "source_in": 0,
+          "duration": 60,
+          "media_duration": 90
+        }
+      ]
+    },
+    {
+      "name": "Music",
+      "kind": "Audio",
+      "clips": [
+        {
+          "name": "Music Bed",
+          "media": "audio/music-bed.wav",
+          "start": 0,
+          "source_in": 0,
+          "duration": 300,
+          "media_duration": 300,
+          "audio": {
+            "volume": 0.2,
+            "fade_in": 1.0,
+            "fade_out": 1.5
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "text": "THE STORY STARTS HERE",
+      "start": 12,
+      "duration": 48,
+      "style": {
+        "font": "Arial",
+        "size": 54,
+        "weight": 700,
+        "color": "#FFFFFF"
+      }
+    }
+  ],
+  "output": {
+    "path": "output/ysl-short.mp4",
+    "aspect_ratio": "9:16"
+  }
+}

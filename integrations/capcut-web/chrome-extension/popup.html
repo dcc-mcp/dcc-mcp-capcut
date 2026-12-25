@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YSL CapCut Bridge</title><link rel="stylesheet" href="popup.css"></head>
+<body><main>
+<header><div class="mark">YSL</div><div><h1>CapCut Bridge</h1><p>WEB EDITION · 0.3.0</p></div></header>
+<div class="status"><span class="dot"></span><span id="status">Bridge ready</span></div>
+<p class="intro">Inspect the editor, prepare a short workflow, preview it, then approve it.</p>
+<button id="inspect">Inspect CapCut tab</button>
+<section><label for="command">Workflow JSON</label>
+<textarea id="command" spellcheck="false">{ "steps": [
+  { "type": "click", "label": "Add text" },
+  { "type": "fill", "label": "Enter text", "value": "YSL ENT" }
+] }</textarea>
+<p class="hint">Actions: click, fill, select, scroll. Use exact labels from inspection. Up to 8 steps; stops at first failure.</p>
+<button id="preview" class="secondary">Preview workflow</button>
+<pre id="previewOutput">No workflow preview yet.</pre>
+<button id="apply" disabled>Approve &amp; run workflow</button></section>
+<pre id="output">Waiting for a CapCut Web tab…</pre>
+<footer>Local prototype · Explicit approval · Destructive and publish actions blocked</footer>
+</main><script src="popup.js"></script></body></html>

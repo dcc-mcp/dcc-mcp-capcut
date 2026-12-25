@@ -1,0 +1,32 @@
+{
+  "schema": "ysl-capcut/asset-manifest/v1",
+  "project": "YSL Short-Form Edit",
+  "assets": [
+    {
+      "id": "opening",
+      "path": "media/opening.mp4",
+      "type": "video",
+      "duration_seconds": null,
+      "width": null,
+      "height": null,
+      "fps": null,
+      "audio_channels": null,
+      "source": "user-supplied",
+      "license_or_permission": "confirm before publication",
+      "timeline_role": "opening shot"
+    },
+    {
+      "id": "music-bed",
+      "path": "audio/music-bed.wav",
+      "type": "audio",
+      "duration_seconds": null,
+      "source": "user-supplied",
+      "license_or_permission": "confirm usage rights",
+      "timeline_role": "background music"
+    }
+  ],
+  "notes": [
+    "This is a ChatGPT handoff manifest, not an upstream CapCut runtime schema.",
+    "Replace null metadata with measured values before assembly."
+  ]
+}

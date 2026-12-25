@@ -11,12 +11,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name != 'ci:macos') && format('ignored-label-{0}', github.run_id) || github.ref }}
   cancel-in-progress: true
 
 jobs:
   python:
     name: Python ${{ matrix.python }} / ${{ matrix.os }}
+    if: github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'ci:macos'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
@@ -58,6 +59,7 @@ jobs:
 
   package:
     name: Python package and panel artifact
+    if: github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'ci:macos'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -148,6 +150,7 @@ jobs:
 
   core-floor:
     name: dcc-mcp-core ${{ matrix.core }} (${{ matrix.label }})
+    if: github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'ci:macos'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     # The supported floor is green, so it gates the merge: a regression on it
@@ -244,6 +247,7 @@ jobs:
 
   skill-contract:
     name: Bundled Skill contract
+    if: github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'ci:macos'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -262,6 +266,7 @@ jobs:
 
   demo-contract:
     name: Vlog recipe contract
+    if: github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'ci:macos'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

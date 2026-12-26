@@ -5,7 +5,7 @@ license: MIT
 compatibility: "CapCut Desktop; dcc-mcp-core 0.22.2+"
 allowed-tools: Python
 metadata:
-  dcc-mcp: {dcc: capcut, version: "0.6.0", layer: domain, stage: delivery, tags: "capcut, export, render", tools: tools.yaml}  # x-release-please-version
+  dcc-mcp: {dcc: capcut, version: "0.6.1", layer: domain, stage: delivery, tags: "capcut, export, render", tools: tools.yaml}  # x-release-please-version
 ---
 
 Render delivery. A render is not delivered until the artifact exists on disk and

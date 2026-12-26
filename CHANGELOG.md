@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.1](https://github.com/dcc-mcp/dcc-mcp-capcut/compare/v0.6.0...v0.6.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **ci:** isolate and skip unrelated PR label events ([d617f9b](https://github.com/dcc-mcp/dcc-mcp-capcut/commit/d617f9b05047d7abfd0564546143e19325b583b8))
+* **ci:** pin vx-just-toolchain to vx-org v0.9.40 and trigger on labeled ([da2472a](https://github.com/dcc-mcp/dcc-mcp-capcut/commit/da2472aa7214f8e5209f8d395379b9ab946bb1ea))
+
 ## [0.6.0](https://github.com/dcc-mcp/dcc-mcp-capcut/compare/v0.5.2...v0.6.0) (2026-12-12)
 
 

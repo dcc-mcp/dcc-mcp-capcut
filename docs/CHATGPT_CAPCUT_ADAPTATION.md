@@ -71,7 +71,7 @@ The repository documents that the CapCut-side panel payload is bundled but an au
 
 ## Upstream references
 
-- Repository README: https://github.com/Georgiejeff/dcc-mcp-capcut/blob/main/README.md
-- Canonical edit plan: https://github.com/Georgiejeff/dcc-mcp-capcut/blob/main/docs/edit-plan.md
-- Skill catalog: https://github.com/Georgiejeff/dcc-mcp-capcut/tree/main/src/dcc_mcp_capcut/skills
-- Panel loading boundary: https://github.com/Georgiejeff/dcc-mcp-capcut/blob/main/src/dcc_mcp_capcut/capcut_panel/LOADING.md
+- Repository README: https://github.com/dcc-mcp/dcc-mcp-capcut/blob/main/README.md
+- Canonical edit plan: https://github.com/dcc-mcp/dcc-mcp-capcut/blob/main/docs/edit-plan.md
+- Skill catalog: https://github.com/dcc-mcp/dcc-mcp-capcut/tree/main/src/dcc_mcp_capcut/skills
+- Panel loading boundary: https://github.com/dcc-mcp/dcc-mcp-capcut/blob/main/src/dcc_mcp_capcut/capcut_panel/LOADING.md
